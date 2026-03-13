@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Génie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+        
+        <!-- Écran de Question -->
+        <div id="quiz-screen" class="p-8 space-y-8">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 bg-blue-100 text-blue-600 text-xs font-bold uppercase tracking-wider rounded-full">Test de Niveau</span>
+                <h1 class="text-3xl font-extrabold text-slate-800">Résous l'équation</h1>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-6 text-center border-2 border-dashed border-slate-200">
+                <p class="text-5xl font-black text-slate-700 select-none">2 + 2 = ?</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="answer" class="block text-sm font-semibold text-slate-500 mb-2 ml-1">Ta réponse</label>
+                    <input type="number" id="answer" placeholder="Ecris ici..." 
+                        class="w-full px-6 py-4 bg-slate-100 border-2 border-transparent focus:border-blue-500 focus:bg-white outline-none rounded-2xl text-xl font-semibold transition-all duration-200"
+                        autofocus>
+                </div>
+                
+                <button onclick="checkAnswer()" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold py-4 rounded-2xl shadow-lg shadow-blue-200 transition-all flex items-center justify-center space-x-2">
+                    <span>Valider</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+
+            <p id="error-msg" class="text-center text-red-500 font-bold hidden animate-bounce">
+                Grosse merde !
+            </p>
+        </div>
+
+        <!-- Écran de Succès -->
+        <div id="success-screen" class="hidden p-10 space-y-6 text-center fade-in bg-emerald-500 text-white min-h-[400px] flex flex-col justify-center">
+            <div class="bg-white/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black leading-tight uppercase tracking-tighter">
+                Bien Maxence ou Pajek, bon toutou !
+            </h2>
+            <button onclick="resetApp()" class="mt-8 text-white/80 hover:text-white underline text-sm font-medium">
+                Recommencer le test
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const quizScreen = document.getElementById('quiz-screen');
+        const successScreen = document.getElementById('success-screen');
+        const answerInput = document.getElementById('answer');
+        const errorMsg = document.getElementById('error-msg');
+
+        // Validation de la réponse
+        function checkAnswer() {
+            const val = answerInput.value.trim();
+            
+            if (val === "4") {
+                // Succès
+                quizScreen.classList.add('hidden');
+                successScreen.classList.remove('hidden');
+                errorMsg.classList.add('hidden');
+            } else {
+                // Échec
+                errorMsg.classList.remove('hidden');
+                answerInput.classList.add('border-red-500');
+                answerInput.classList.add('shake');
+                
+                // Animation de secousse
+                answerInput.animate([
+                    { transform: 'translateX(-5px)' },
+                    { transform: 'translateX(5px)' },
+                    { transform: 'translateX(-5px)' },
+                    { transform: 'translateX(0)' }
+                ], { duration: 200 });
+
+                setTimeout(() => {
+                    answerInput.classList.remove('border-red-500');
+                }, 1000);
+            }
+        }
+
+        // Réinitialisation
+        function resetApp() {
+            successScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            answerInput.value = '';
+            errorMsg.classList.add('hidden');
+        }
+
+        // Permettre de valider avec la touche Entrée
+        answerInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
